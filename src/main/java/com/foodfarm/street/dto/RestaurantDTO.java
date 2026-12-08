@@ -8,7 +8,7 @@ import lombok.Data;
 
 @Data 
 public class RestaurantDTO {
-    private Integer restaurantId;
+    private Long restaurantId;
 
     @NotNull (message = "Please provide a name")
     private String restaurantName;

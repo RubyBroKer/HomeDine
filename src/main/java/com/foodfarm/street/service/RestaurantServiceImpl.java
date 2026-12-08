@@ -38,6 +38,9 @@ public class RestaurantServiceImpl implements RestaurantService {
     private ItemRepository itemRepository;
 
     @Autowired 
+    private OutboxService outboxService;
+
+    @Autowired 
     private Environment environment;
 
     private ModelMapper modelMapper = new ModelMapper();
@@ -82,12 +85,16 @@ public class RestaurantServiceImpl implements RestaurantService {
 
         RestaurantEvent restaurantEvent = new RestaurantEvent(
             restaurant.getRestaurantId(),
-            "Restaurant Added",
-            restaurant.getPhoneNumber(),
-            Instant.now()
+            restaurant.getRestaurantName(),
+            restaurant.getAddress(),
+            restaurant.getPhoneNumber()
         );
 
-        restaurantProducer.publishEvent(restaurantEvent);
+        outboxService.saveEvent(
+            "Restaurant",
+            restaurant.getRestaurantId().toString(), 
+            "Restaurant Added", 
+            restaurantEvent);
         return restaurantDTO;
     }
 

@@ -19,7 +19,7 @@ public class Restaurant {
     
     @Id 
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Integer restaurantId;
+    private Long restaurantId;
 
     private String restaurantName;
 

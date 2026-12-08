@@ -6,9 +6,9 @@ import lombok.Data;
 
 public record RestaurantEvent(
 
-    Integer restaurantId,
-    String eventType,
-    String email,
-    Instant timestamp
+        Long restaurantId,
+        String restaurantName,
+        String address,
+        String phoneNumber
 
 ) {}
